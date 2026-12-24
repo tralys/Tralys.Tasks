@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>What a loop built on Tralys.Tasks is tested with: the contract every loop has to honour, a loop that runs only when pumped, and a host that steps background work.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Tralys.Tasks/Tralys.Tasks.csproj" />
+  </ItemGroup>
+</Project>

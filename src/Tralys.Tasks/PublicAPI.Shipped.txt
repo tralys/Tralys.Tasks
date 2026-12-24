@@ -1,0 +1,237 @@
+#nullable enable
+Tralys.Tasks.AbandonedException
+Tralys.Tasks.AbandonedException.AbandonedException() -> void
+Tralys.Tasks.AbandonedException.AbandonedException(string! message) -> void
+Tralys.Tasks.AbandonedException.AbandonedException(string! message, System.Exception! innerException) -> void
+Tralys.Tasks.AnyThread
+Tralys.Tasks.AsyncFault
+Tralys.Tasks.AsyncFault.AsyncFault() -> void
+Tralys.Tasks.AsyncFault.AsyncFault(System.Exception! Exception, string! Context, Tralys.Tasks.AwaitLabel Label) -> void
+Tralys.Tasks.AsyncFault.Context.get -> string!
+Tralys.Tasks.AsyncFault.Context.init -> void
+Tralys.Tasks.AsyncFault.Deconstruct(out System.Exception! Exception, out string! Context, out Tralys.Tasks.AwaitLabel Label) -> void
+Tralys.Tasks.AsyncFault.Equals(Tralys.Tasks.AsyncFault other) -> bool
+Tralys.Tasks.AsyncFault.Exception.get -> System.Exception!
+Tralys.Tasks.AsyncFault.Exception.init -> void
+Tralys.Tasks.AsyncFault.Label.get -> Tralys.Tasks.AwaitLabel
+Tralys.Tasks.AsyncFault.Label.init -> void
+Tralys.Tasks.AsyncFaults
+Tralys.Tasks.AwaitLabel
+Tralys.Tasks.AwaitLabel.AwaitLabel() -> void
+Tralys.Tasks.AwaitLabel.Equals(Tralys.Tasks.AwaitLabel other) -> bool
+Tralys.Tasks.AwaitLabel.Index.get -> int
+Tralys.Tasks.AwaitLabel.IsValid.get -> bool
+Tralys.Tasks.AwaitLabel.Name.get -> string!
+Tralys.Tasks.AwaitLabel.OrUnlabeled.get -> Tralys.Tasks.AwaitLabel
+Tralys.Tasks.CallbackState
+Tralys.Tasks.Guard
+Tralys.Tasks.GuardedAwaitable
+Tralys.Tasks.GuardedAwaitable.Awaiter
+Tralys.Tasks.GuardedAwaitable.Awaiter.Awaiter() -> void
+Tralys.Tasks.GuardedAwaitable.Awaiter.GetResult() -> void
+Tralys.Tasks.GuardedAwaitable.Awaiter.IsCompleted.get -> bool
+Tralys.Tasks.GuardedAwaitable.Awaiter.OnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.GuardedAwaitable.Awaiter.UnsafeOnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.GuardedAwaitable.GetAwaiter() -> Tralys.Tasks.GuardedAwaitable.Awaiter
+Tralys.Tasks.GuardedAwaitable.GuardedAwaitable() -> void
+Tralys.Tasks.GuardedAwaitable<T>
+Tralys.Tasks.GuardedAwaitable<T>.Awaiter
+Tralys.Tasks.GuardedAwaitable<T>.Awaiter.Awaiter() -> void
+Tralys.Tasks.GuardedAwaitable<T>.Awaiter.GetResult() -> T
+Tralys.Tasks.GuardedAwaitable<T>.Awaiter.IsCompleted.get -> bool
+Tralys.Tasks.GuardedAwaitable<T>.Awaiter.OnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.GuardedAwaitable<T>.Awaiter.UnsafeOnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.GuardedAwaitable<T>.GetAwaiter() -> Tralys.Tasks.GuardedAwaitable<T>.Awaiter
+Tralys.Tasks.GuardedAwaitable<T>.GuardedAwaitable() -> void
+Tralys.Tasks.IAlive
+Tralys.Tasks.IAlive.IsAlive.get -> bool
+Tralys.Tasks.IAwaitingPump
+Tralys.Tasks.IAwaitingPump.Exited(System.Exception? fault) -> void
+Tralys.Tasks.IAwaitingPump.WaitAsync() -> System.Threading.Tasks.ValueTask<bool>
+Tralys.Tasks.ILoop
+Tralys.Tasks.ILoop.Context.get -> Tralys.Tasks.LoopSynchronizationContext!
+Tralys.Tasks.ILoop.IsOnLoop.get -> bool
+Tralys.Tasks.ILoop.Name.get -> string!
+Tralys.Tasks.ILoop.Post(System.Action<object?>! continuation, object? state, in Tralys.Tasks.AwaitLabel label) -> void
+Tralys.Tasks.ILoop.PostAfter(System.TimeSpan delay, Tralys.Tasks.ILoopTimer! timer, in Tralys.Tasks.AwaitLabel label) -> void
+Tralys.Tasks.ILoopTimer
+Tralys.Tasks.ILoopTimer.Cancel() -> void
+Tralys.Tasks.ILoopTimer.Fire() -> void
+Tralys.Tasks.IParkingPump
+Tralys.Tasks.IParkingPump.Exited(System.Exception? fault) -> void
+Tralys.Tasks.IParkingPump.Park() -> bool
+Tralys.Tasks.IPump
+Tralys.Tasks.IPump.Name.get -> string!
+Tralys.Tasks.IPump.PumpOnce() -> bool
+Tralys.Tasks.IPump.Stopped.get -> bool
+Tralys.Tasks.IPumpHost
+Tralys.Tasks.IPumpHost.HearsFaults.get -> bool
+Tralys.Tasks.IPumpHost.Start(Tralys.Tasks.IAwaitingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.IPumpHost.Start(Tralys.Tasks.IParkingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.IPumpRun
+Tralys.Tasks.IPumpRun.Join(System.TimeSpan timeout) -> bool
+Tralys.Tasks.IPumpRun.ThreadId.get -> int
+Tralys.Tasks.LoopAwaitable
+Tralys.Tasks.LoopAwaitable.Awaiter
+Tralys.Tasks.LoopAwaitable.Awaiter.Awaiter() -> void
+Tralys.Tasks.LoopAwaitable.Awaiter.GetResult() -> void
+Tralys.Tasks.LoopAwaitable.Awaiter.IsCompleted.get -> bool
+Tralys.Tasks.LoopAwaitable.Awaiter.OnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.LoopAwaitable.Awaiter.UnsafeOnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.LoopAwaitable.GetAwaiter() -> Tralys.Tasks.LoopAwaitable.Awaiter
+Tralys.Tasks.LoopAwaitable.LoopAwaitable() -> void
+Tralys.Tasks.LoopAwaitables
+Tralys.Tasks.LoopScope
+Tralys.Tasks.LoopScope.End() -> void
+Tralys.Tasks.LoopScope.IsAlive.get -> bool
+Tralys.Tasks.LoopScope.LoopScope() -> void
+Tralys.Tasks.LoopScope.LoopScope(bool alive) -> void
+Tralys.Tasks.LoopScope.Once(string! op) -> Tralys.Tasks.LoopScope.SingleFlight
+Tralys.Tasks.LoopScope.SingleFlight
+Tralys.Tasks.LoopScope.SingleFlight.Dispose() -> void
+Tralys.Tasks.LoopScope.SingleFlight.IsAcquired.get -> bool
+Tralys.Tasks.LoopScope.SingleFlight.SingleFlight() -> void
+Tralys.Tasks.LoopSynchronizationContext
+Tralys.Tasks.LoopSynchronizationContext.Loop.get -> Tralys.Tasks.ILoop!
+Tralys.Tasks.LoopSynchronizationContext.LoopSynchronizationContext(Tralys.Tasks.ILoop! loop) -> void
+Tralys.Tasks.PeriodicPump
+Tralys.Tasks.PeriodicPump.Interval.get -> System.TimeSpan
+Tralys.Tasks.PeriodicPump.Name.get -> string!
+Tralys.Tasks.PeriodicPump.PeriodicPump(string! name, System.TimeSpan interval, System.TimeProvider! time, System.Action! pass, System.Action<System.Exception!>? faulted = null) -> void
+Tralys.Tasks.PeriodicPump.Start(Tralys.Tasks.IPumpHost! host) -> void
+Tralys.Tasks.PeriodicPump.Stop(System.TimeSpan joinTimeout) -> bool
+Tralys.Tasks.PeriodicPump.Stopped.get -> bool
+Tralys.Tasks.PolledPumpHost
+Tralys.Tasks.PolledPumpHost.Add(Tralys.Tasks.IPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.PolledPumpHost.HearsFaults.get -> bool
+Tralys.Tasks.PolledPumpHost.IsEmpty.get -> bool
+Tralys.Tasks.PolledPumpHost.Moving.get -> System.Collections.Generic.IEnumerable<string!>!
+Tralys.Tasks.PolledPumpHost.Poll() -> bool
+Tralys.Tasks.PolledPumpHost.PolledPumpHost(System.Action<System.Exception!>? faulted = null) -> void
+Tralys.Tasks.PolledPumpHost.Start(Tralys.Tasks.IAwaitingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.PolledPumpHost.Start(Tralys.Tasks.IParkingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.PooledPromise<TSelf, T>
+Tralys.Tasks.PooledPromise<TSelf, T>.GetResult(short token) -> T
+Tralys.Tasks.PooledPromise<TSelf, T>.GetStatus(short token) -> System.Threading.Tasks.Sources.ValueTaskSourceStatus
+Tralys.Tasks.PooledPromise<TSelf, T>.Label.get -> Tralys.Tasks.AwaitLabel
+Tralys.Tasks.PooledPromise<TSelf, T>.MarkTaken(short token) -> void
+Tralys.Tasks.PooledPromise<TSelf, T>.OnCompleted(System.Action<object?>! continuation, object? state, short token, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags flags) -> void
+Tralys.Tasks.PooledPromise<TSelf, T>.PooledPromise() -> void
+Tralys.Tasks.PooledPromise<TSelf, T>.Recycle() -> void
+Tralys.Tasks.PooledPromise<TSelf, T>.TakeTask(short token) -> System.Threading.Tasks.ValueTask<T>
+Tralys.Tasks.PooledPromise<TSelf, T>.Token.get -> short
+Tralys.Tasks.PooledPromise<TSelf, T>.TrySetCanceled(short token, System.Threading.CancellationToken cancellation) -> bool
+Tralys.Tasks.PooledPromise<TSelf, T>.TrySetException(short token, System.Exception! error) -> bool
+Tralys.Tasks.PooledPromise<TSelf, T>.TrySetResult(short token, T value) -> bool
+Tralys.Tasks.Promise
+Tralys.Tasks.Promise.Label.get -> Tralys.Tasks.AwaitLabel
+Tralys.Tasks.Promise.Promise() -> void
+Tralys.Tasks.Promise.Status.get -> System.Threading.Tasks.Sources.ValueTaskSourceStatus
+Tralys.Tasks.Promise.TakeTask() -> System.Threading.Tasks.ValueTask
+Tralys.Tasks.Promise.TrySetCanceled(System.Threading.CancellationToken cancellation = default(System.Threading.CancellationToken)) -> bool
+Tralys.Tasks.Promise.TrySetException(System.Exception! error) -> bool
+Tralys.Tasks.Promise.TrySetResult() -> bool
+Tralys.Tasks.Promise<T>
+Tralys.Tasks.Promise<T>.Label.get -> Tralys.Tasks.AwaitLabel
+Tralys.Tasks.Promise<T>.Promise() -> void
+Tralys.Tasks.Promise<T>.Status.get -> System.Threading.Tasks.Sources.ValueTaskSourceStatus
+Tralys.Tasks.Promise<T>.TakeTask() -> System.Threading.Tasks.ValueTask<T>
+Tralys.Tasks.Promise<T>.TrySetCanceled(System.Threading.CancellationToken cancellation = default(System.Threading.CancellationToken)) -> bool
+Tralys.Tasks.Promise<T>.TrySetException(System.Exception! error) -> bool
+Tralys.Tasks.Promise<T>.TrySetResult(T value) -> bool
+Tralys.Tasks.PromiseSource
+Tralys.Tasks.PromiseSource<T>
+Tralys.Tasks.PromiseSource<T>.PromiseSource() -> void
+Tralys.Tasks.PumpHop
+Tralys.Tasks.PumpHop.Awaiter
+Tralys.Tasks.PumpHop.Awaiter.Awaiter() -> void
+Tralys.Tasks.PumpHop.Awaiter.GetResult() -> void
+Tralys.Tasks.PumpHop.Awaiter.IsCompleted.get -> bool
+Tralys.Tasks.PumpHop.Awaiter.OnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.PumpHop.Awaiter.UnsafeOnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.PumpHop.GetAwaiter() -> Tralys.Tasks.PumpHop.Awaiter
+Tralys.Tasks.PumpHop.PumpHop() -> void
+Tralys.Tasks.PumpJobs
+Tralys.Tasks.Survival<T>
+Tralys.Tasks.Survival<T>.Alive.get -> bool
+Tralys.Tasks.Survival<T>.Alive.init -> void
+Tralys.Tasks.Survival<T>.Deconstruct(out T Value, out bool Alive) -> void
+Tralys.Tasks.Survival<T>.Equals(Tralys.Tasks.Survival<T> other) -> bool
+Tralys.Tasks.Survival<T>.Survival() -> void
+Tralys.Tasks.Survival<T>.Survival(T Value, bool Alive) -> void
+Tralys.Tasks.Survival<T>.Value.get -> T
+Tralys.Tasks.Survival<T>.Value.init -> void
+Tralys.Tasks.SurvivingAwaitable<T>
+Tralys.Tasks.SurvivingAwaitable<T>.Awaiter
+Tralys.Tasks.SurvivingAwaitable<T>.Awaiter.Awaiter() -> void
+Tralys.Tasks.SurvivingAwaitable<T>.Awaiter.GetResult() -> Tralys.Tasks.Survival<T>
+Tralys.Tasks.SurvivingAwaitable<T>.Awaiter.IsCompleted.get -> bool
+Tralys.Tasks.SurvivingAwaitable<T>.Awaiter.OnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.SurvivingAwaitable<T>.Awaiter.UnsafeOnCompleted(System.Action! continuation) -> void
+Tralys.Tasks.SurvivingAwaitable<T>.GetAwaiter() -> Tralys.Tasks.SurvivingAwaitable<T>.Awaiter
+Tralys.Tasks.SurvivingAwaitable<T>.SurvivingAwaitable() -> void
+Tralys.Tasks.TaskForget
+Tralys.Tasks.TaskLabels
+Tralys.Tasks.ThreadedPumpHost
+Tralys.Tasks.ThreadedPumpHost.Start(Tralys.Tasks.IAwaitingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.ThreadedPumpHost.Start(Tralys.Tasks.IParkingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.ThreadedPumpHost.ThreadedPumpHost() -> void
+override Tralys.Tasks.AsyncFault.GetHashCode() -> int
+override Tralys.Tasks.AwaitLabel.Equals(object? obj) -> bool
+override Tralys.Tasks.AwaitLabel.GetHashCode() -> int
+override Tralys.Tasks.AwaitLabel.ToString() -> string!
+override Tralys.Tasks.LoopSynchronizationContext.CreateCopy() -> System.Threading.SynchronizationContext!
+override Tralys.Tasks.LoopSynchronizationContext.Post(System.Threading.SendOrPostCallback! d, object? state) -> void
+override Tralys.Tasks.LoopSynchronizationContext.Send(System.Threading.SendOrPostCallback! d, object? state) -> void
+override Tralys.Tasks.Survival<T>.GetHashCode() -> int
+static Tralys.Tasks.AnyThread.OnAnyThread(this System.Threading.Tasks.Task! task) -> System.Runtime.CompilerServices.ConfiguredTaskAwaitable
+static Tralys.Tasks.AnyThread.OnAnyThread(this System.Threading.Tasks.ValueTask task) -> System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable
+static Tralys.Tasks.AnyThread.OnAnyThread<T>(this System.Threading.Tasks.Task<T>! task) -> System.Runtime.CompilerServices.ConfiguredTaskAwaitable<T>
+static Tralys.Tasks.AnyThread.OnAnyThread<T>(this System.Threading.Tasks.ValueTask<T> task) -> System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable<T>
+static Tralys.Tasks.AsyncFault.operator !=(Tralys.Tasks.AsyncFault left, Tralys.Tasks.AsyncFault right) -> bool
+static Tralys.Tasks.AsyncFault.operator ==(Tralys.Tasks.AsyncFault left, Tralys.Tasks.AsyncFault right) -> bool
+static Tralys.Tasks.AsyncFaults.BenignFaultCount.get -> long
+static Tralys.Tasks.AsyncFaults.CountIfBenign(System.Exception! error) -> bool
+static Tralys.Tasks.AsyncFaults.Install(System.Action<Tralys.Tasks.AsyncFault>? sink) -> System.Action<Tralys.Tasks.AsyncFault>?
+static Tralys.Tasks.AsyncFaults.IsBenign(System.Exception! error) -> bool
+static Tralys.Tasks.AsyncFaults.Report(System.Exception! error, string! context, Tralys.Tasks.AwaitLabel label) -> void
+static Tralys.Tasks.AsyncFaults.Restore(System.Action<Tralys.Tasks.AsyncFault>! installed, System.Action<Tralys.Tasks.AsyncFault>? previous) -> void
+static Tralys.Tasks.AwaitLabel.Count.get -> int
+static Tralys.Tasks.AwaitLabel.Create(string! name) -> Tralys.Tasks.AwaitLabel
+static Tralys.Tasks.AwaitLabel.IndexCount.get -> int
+static Tralys.Tasks.AwaitLabel.MaxLabels.get -> int
+static Tralys.Tasks.AwaitLabel.Overflow.get -> Tralys.Tasks.AwaitLabel
+static Tralys.Tasks.AwaitLabel.Unlabeled.get -> Tralys.Tasks.AwaitLabel
+static Tralys.Tasks.AwaitLabel.operator !=(Tralys.Tasks.AwaitLabel left, Tralys.Tasks.AwaitLabel right) -> bool
+static Tralys.Tasks.AwaitLabel.operator ==(Tralys.Tasks.AwaitLabel left, Tralys.Tasks.AwaitLabel right) -> bool
+static Tralys.Tasks.CallbackState.As<T>(object? state) -> T
+static Tralys.Tasks.Guard.Surviving<T>(this System.Threading.Tasks.ValueTask<T> task, Tralys.Tasks.IAlive! guard) -> Tralys.Tasks.SurvivingAwaitable<T>
+static Tralys.Tasks.Guard.While(this System.Threading.Tasks.ValueTask task, Tralys.Tasks.IAlive! guard) -> Tralys.Tasks.GuardedAwaitable
+static Tralys.Tasks.Guard.While<T>(this System.Threading.Tasks.ValueTask<T> task, Tralys.Tasks.IAlive! guard) -> Tralys.Tasks.GuardedAwaitable<T>
+static Tralys.Tasks.LoopAwaitables.Defer(this Tralys.Tasks.ILoop! loop, System.Action! action, Tralys.Tasks.AwaitLabel label = default(Tralys.Tasks.AwaitLabel)) -> void
+static Tralys.Tasks.LoopAwaitables.Delay(this Tralys.Tasks.ILoop! loop, System.TimeSpan delay, Tralys.Tasks.AwaitLabel label = default(Tralys.Tasks.AwaitLabel)) -> System.Threading.Tasks.ValueTask
+static Tralys.Tasks.LoopAwaitables.SwitchTo(this Tralys.Tasks.ILoop! loop, Tralys.Tasks.AwaitLabel label = default(Tralys.Tasks.AwaitLabel)) -> Tralys.Tasks.LoopAwaitable
+static Tralys.Tasks.PooledPromise<TSelf, T>.RentHolder(in Tralys.Tasks.AwaitLabel label) -> TSelf!
+static Tralys.Tasks.PromiseSource.Rent(Tralys.Tasks.AwaitLabel label = default(Tralys.Tasks.AwaitLabel)) -> Tralys.Tasks.Promise
+static Tralys.Tasks.PromiseSource<T>.Rent(Tralys.Tasks.AwaitLabel label = default(Tralys.Tasks.AwaitLabel)) -> Tralys.Tasks.Promise<T>
+static Tralys.Tasks.PumpJobs.Post(this Tralys.Tasks.IPumpHost! host, string! name, System.Action! work) -> Tralys.Tasks.IPumpRun!
+static Tralys.Tasks.PumpJobs.Post(this Tralys.Tasks.IPumpHost! host, string! name, System.Func<System.Threading.Tasks.Task!>! work) -> Tralys.Tasks.IPumpRun!
+static Tralys.Tasks.PumpJobs.Post(this Tralys.Tasks.IPumpHost! host, string! name, System.Func<System.Threading.Tasks.ValueTask>! work) -> Tralys.Tasks.IPumpRun!
+static Tralys.Tasks.PumpJobs.Run(this Tralys.Tasks.IPumpHost! host, string! name, System.Func<System.Threading.Tasks.Task!>! work) -> System.Threading.Tasks.Task!
+static Tralys.Tasks.PumpJobs.Run(this Tralys.Tasks.IPumpHost! host, string! name, System.Func<System.Threading.Tasks.ValueTask>! work) -> System.Threading.Tasks.Task!
+static Tralys.Tasks.PumpJobs.Run<T>(this Tralys.Tasks.IPumpHost! host, string! name, System.Func<System.Threading.Tasks.Task<T>!>! work) -> System.Threading.Tasks.Task<T>!
+static Tralys.Tasks.PumpJobs.Run<T>(this Tralys.Tasks.IPumpHost! host, string! name, System.Func<System.Threading.Tasks.ValueTask<T>>! work) -> System.Threading.Tasks.Task<T>!
+static Tralys.Tasks.PumpJobs.Run<T>(this Tralys.Tasks.IPumpHost! host, string! name, System.Func<T>! work) -> System.Threading.Tasks.Task<T>!
+static Tralys.Tasks.PumpJobs.SwitchTo(this Tralys.Tasks.IPumpHost! host, string! name) -> Tralys.Tasks.PumpHop
+static Tralys.Tasks.Survival<T>.operator !=(Tralys.Tasks.Survival<T> left, Tralys.Tasks.Survival<T> right) -> bool
+static Tralys.Tasks.Survival<T>.operator ==(Tralys.Tasks.Survival<T> left, Tralys.Tasks.Survival<T> right) -> bool
+static Tralys.Tasks.TaskForget.Forget(this System.Threading.Tasks.ValueTask task, string! context = "", Tralys.Tasks.AwaitLabel label = default(Tralys.Tasks.AwaitLabel)) -> void
+static Tralys.Tasks.TaskForget.Forget(this System.Threading.Tasks.ValueTask task, string! context, System.Action<System.Exception!>? onFault) -> void
+static Tralys.Tasks.TaskForget.Forget<T>(this System.Threading.Tasks.ValueTask<T> task, string! context = "", Tralys.Tasks.AwaitLabel label = default(Tralys.Tasks.AwaitLabel)) -> void
+static Tralys.Tasks.TaskForget.Forget<T>(this System.Threading.Tasks.ValueTask<T> task, string! context, System.Action<System.Exception!>? onFault) -> void
+static readonly Tralys.Tasks.TaskLabels.ContextPost -> Tralys.Tasks.AwaitLabel
+virtual Tralys.Tasks.PooledPromise<TSelf, T>.OnRecycle() -> void
+~override Tralys.Tasks.AsyncFault.Equals(object obj) -> bool
+~override Tralys.Tasks.AsyncFault.ToString() -> string
+~override Tralys.Tasks.Survival<T>.Equals(object obj) -> bool
+~override Tralys.Tasks.Survival<T>.ToString() -> string

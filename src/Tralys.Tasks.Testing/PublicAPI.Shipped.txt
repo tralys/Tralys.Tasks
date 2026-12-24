@@ -1,0 +1,48 @@
+#nullable enable
+Tralys.Tasks.Testing.FakeLoop
+Tralys.Tasks.Testing.FakeLoop.Advance(System.TimeSpan elapsed) -> int
+Tralys.Tasks.Testing.FakeLoop.ArmedTimers.get -> int
+Tralys.Tasks.Testing.FakeLoop.Context.get -> Tralys.Tasks.LoopSynchronizationContext!
+Tralys.Tasks.Testing.FakeLoop.EnterLoop() -> Tralys.Tasks.Testing.FakeLoop.OnLoopScope
+Tralys.Tasks.Testing.FakeLoop.FakeLoop() -> void
+Tralys.Tasks.Testing.FakeLoop.IsOnLoop.get -> bool
+Tralys.Tasks.Testing.FakeLoop.Name.get -> string!
+Tralys.Tasks.Testing.FakeLoop.OnLoopScope
+Tralys.Tasks.Testing.FakeLoop.OnLoopScope.Dispose() -> void
+Tralys.Tasks.Testing.FakeLoop.OnLoopScope.OnLoopScope() -> void
+Tralys.Tasks.Testing.FakeLoop.Pending.get -> int
+Tralys.Tasks.Testing.FakeLoop.Post(System.Action<object?>! continuation, object? state, in Tralys.Tasks.AwaitLabel label) -> void
+Tralys.Tasks.Testing.FakeLoop.PostAfter(System.TimeSpan delay, Tralys.Tasks.ILoopTimer! timer, in Tralys.Tasks.AwaitLabel label) -> void
+Tralys.Tasks.Testing.FakeLoop.PostCount.get -> int
+Tralys.Tasks.Testing.FakeLoop.PostedLabels.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Tralys.Tasks.Testing.FakeLoop.PretendOffLoop.get -> bool
+Tralys.Tasks.Testing.FakeLoop.PretendOffLoop.set -> void
+Tralys.Tasks.Testing.FakeLoop.Pump() -> int
+Tralys.Tasks.Testing.FakeLoop.Stop() -> void
+Tralys.Tasks.Testing.FaultSink
+Tralys.Tasks.Testing.FaultSink.Dispose() -> void
+Tralys.Tasks.Testing.FaultSink.Faults.get -> System.Collections.Generic.IReadOnlyList<Tralys.Tasks.AsyncFault>!
+Tralys.Tasks.Testing.LoopContract
+Tralys.Tasks.Testing.LoopContractException
+Tralys.Tasks.Testing.LoopContractException.LoopContractException(string! message) -> void
+Tralys.Tasks.Testing.LoopHarness
+Tralys.Tasks.Testing.LoopHarness.LoopHarness() -> void
+Tralys.Tasks.Testing.SteppedPumpHost
+Tralys.Tasks.Testing.SteppedPumpHost.Add(Tralys.Tasks.IPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.Testing.SteppedPumpHost.HearsFaults.get -> bool
+Tralys.Tasks.Testing.SteppedPumpHost.Start(Tralys.Tasks.IAwaitingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.Testing.SteppedPumpHost.Start(Tralys.Tasks.IParkingPump! pump) -> Tralys.Tasks.IPumpRun!
+Tralys.Tasks.Testing.SteppedPumpHost.Step() -> void
+Tralys.Tasks.Testing.SteppedPumpHost.SteppedPumpHost() -> void
+abstract Tralys.Tasks.Testing.LoopHarness.Advance(System.TimeSpan by) -> void
+abstract Tralys.Tasks.Testing.LoopHarness.Loop.get -> Tralys.Tasks.ILoop!
+abstract Tralys.Tasks.Testing.LoopHarness.Pump() -> void
+abstract Tralys.Tasks.Testing.LoopHarness.Stop() -> void
+abstract Tralys.Tasks.Testing.LoopHarness.TrySetDrainBudget(System.TimeSpan budget) -> bool
+const Tralys.Tasks.Testing.FaultSink.IsolationKey = "tralys.tasks.faults" -> string!
+const Tralys.Tasks.Testing.SteppedPumpHost.PassLimit = 256 -> int
+static Tralys.Tasks.Testing.FaultSink.Collecting() -> Tralys.Tasks.Testing.FaultSink!
+static Tralys.Tasks.Testing.LoopContract.Verify(System.Func<Tralys.Tasks.Testing.LoopHarness!>! newHarness) -> void
+static Tralys.Tasks.Testing.LoopContract.VerifyForwarding(System.Func<Tralys.Tasks.Testing.LoopHarness!>! newHarness) -> void
+virtual Tralys.Tasks.Testing.LoopHarness.Dispose() -> void
+virtual Tralys.Tasks.Testing.LoopHarness.PumpsItself.get -> bool

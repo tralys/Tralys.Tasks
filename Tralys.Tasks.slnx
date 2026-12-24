@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tralys.Tasks/Tralys.Tasks.csproj" />
+    <Project Path="src/Tralys.Tasks.Testing/Tralys.Tasks.Testing.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tralys.Tasks.Tests/Tralys.Tasks.Tests.csproj" />
+    <Project Path="tests/Tralys.Tasks.Aot.Smoke/Tralys.Tasks.Aot.Smoke.csproj" />
+  </Folder>
+</Solution>

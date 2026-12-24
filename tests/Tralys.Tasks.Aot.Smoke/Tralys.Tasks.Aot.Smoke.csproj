@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PublishAot>true</PublishAot>
+    <PublishDocumentationFile>false</PublishDocumentationFile>
+    <IlcTreatWarningsAsErrors>true</IlcTreatWarningsAsErrors>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Tralys.Tasks/Tralys.Tasks.csproj" />
+    <ProjectReference Include="../../src/Tralys.Tasks.Testing/Tralys.Tasks.Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The whole library is judged, not only what the program below reaches. -->
+    <TrimmerRootAssembly Include="Tralys.Tasks" />
+  </ItemGroup>
+</Project>

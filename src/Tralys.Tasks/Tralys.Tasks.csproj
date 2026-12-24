@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <Description>Async for single-threaded loops: pooled ValueTask promises that resume on the loop that awaited them, delays on the loop's own clock, and background work a test can step.</Description>
+  </PropertyGroup>
+</Project>
