@@ -121,6 +121,7 @@ public class ThreadedPumpHostTests
     public async Task A_stop_from_its_own_pass_or_fault_handler_does_not_wait_for_itself()
     {
         var joined = new TaskCompletionSource<bool>();
+        using var isStarted = new ManualResetEventSlim();
         PeriodicPump? pump = null;
         pump = new PeriodicPump(
             "self",
@@ -128,6 +129,7 @@ public class ThreadedPumpHostTests
             TimeProvider.System,
             () =>
             {
+                isStarted.Wait(Limit);
                 pump?.Stop(Limit);
                 throw new InvalidOperationException("ended");
             },
@@ -135,6 +137,7 @@ public class ThreadedPumpHostTests
         );
 
         pump.Start(new ThreadedPumpHost());
+        isStarted.Set();
         var hasEndedEarly = await Task.WhenAny(joined.Task, Task.Delay(Limit / 2)) == joined.Task;
 
         await Assert.That(hasEndedEarly).IsTrue();

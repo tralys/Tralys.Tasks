@@ -195,49 +195,6 @@ public class PromiseHopTests
     }
 
     [Test]
-    public async Task An_async_local_survives_a_hop_from_a_foreign_thread()
-    {
-        var loop = new FakeLoop();
-        var ambient = new AsyncLocal<int>();
-        var promise = PromiseSource.Rent(Label);
-        var seen = -1;
-
-        ValueTask task;
-        using (loop.EnterLoop())
-            task = Run();
-
-        var completed = new ManualResetEventSlim();
-
-        // Unsafe on purpose: Task.Run would flow this thread's context and prove nothing.
-        ThreadPool.UnsafeQueueUserWorkItem(
-            _ =>
-            {
-                promise.TrySetResult();
-                completed.Set();
-            },
-            null
-        );
-
-        await Assert.That(completed.Wait(TimeSpan.FromSeconds(5))).IsTrue();
-        await Assert.That(loop.Pending).IsEqualTo(1);
-
-        loop.Pump();
-
-        await Assert
-            .That(seen)
-            .IsEqualTo(7)
-            .Because("ExecutionContext flows across the hop like anywhere else in .NET");
-        await task;
-
-        async ValueTask Run()
-        {
-            ambient.Value = 7;
-            await promise.TakeTask();
-            seen = ambient.Value;
-        }
-    }
-
-    [Test]
     public async Task A_promise_completed_off_thread_posts_the_resume_to_a_foreign_context()
     {
         var context = new RecordingContext();

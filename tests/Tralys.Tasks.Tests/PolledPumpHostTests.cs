@@ -42,12 +42,18 @@ public class PolledPumpHostTests
     }
 
     [Test]
-    public async Task A_pump_whose_own_end_throws_is_told_once_and_the_others_go_on()
+    [Arguments(true)]
+    [Arguments(false)]
+    public async Task A_pump_whose_own_end_throws_is_told_once_and_the_others_go_on(bool isFaulted)
     {
         var heard = new List<Exception>();
         var pumps = new PolledPumpHost(heard.Add);
         var faulty = new Ending(
-            () => throw new InvalidOperationException("pass"),
+            () =>
+            {
+                if (isFaulted)
+                    throw new InvalidOperationException("pass");
+            },
             () => throw new InvalidOperationException("end")
         );
         var behind = new CountingPump(stopsAfter: 2);
@@ -61,7 +67,9 @@ public class PolledPumpHostTests
         pumps.Poll();
 
         await Assert.That(faulty.Ends).HasSingleItem();
-        await Assert.That(heard.Single().Message).IsEqualTo("pass");
+        await Assert
+            .That(heard.Select(static fault => fault.Message))
+            .IsEquivalentTo(isFaulted ? ["pass"] : Array.Empty<string>());
         await Assert.That(behind.Passes).IsEqualTo(2);
         await Assert.That(pumps.IsEmpty).IsTrue();
     }
@@ -91,11 +99,10 @@ public class PolledPumpHostTests
         Again(pumps);
         Again(stepped);
 
-        var isWaiting = pumps.Poll();
+        pumps.Poll();
         pumps.Poll();
         var polled = ran;
 
-        await Assert.That(isWaiting).IsTrue();
         await Assert.That(polled).IsEqualTo(2);
         await Assert
             .That(stepped.Step)
@@ -111,6 +118,19 @@ public class PolledPumpHostTests
                     Again(host);
                 }
             );
+    }
+
+    [Test]
+    public async Task A_poll_that_only_starts_a_pump_says_that_one_waits_for_its_first_pass()
+    {
+        var pumps = new PolledPumpHost();
+        pumps.Start(new Ending(() => pumps.Add(new CountingPump(stopsAfter: 1))));
+
+        var whileItWaits = pumps.Poll();
+        var afterItsPass = pumps.Poll();
+
+        await Assert.That(whileItWaits).IsTrue();
+        await Assert.That(afterItsPass).IsFalse();
     }
 
     [Test]
