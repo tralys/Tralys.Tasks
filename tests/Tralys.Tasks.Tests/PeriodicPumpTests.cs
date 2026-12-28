@@ -53,6 +53,24 @@ public class PeriodicPumpTests
     }
 
     [Test]
+    public async Task A_host_that_waits_it_out_rounds_a_part_of_a_millisecond_up()
+    {
+        var time = new Timers();
+        var pump = new PeriodicPump(
+            "frame",
+            TimeSpan.FromSeconds(1.0 / 60),
+            time,
+            static () => { }
+        );
+
+        pump.Start(new ThreadedPumpHost());
+        var period = await time.Period.WaitAsync(TimeSpan.FromSeconds(30));
+        pump.Stop(TimeSpan.FromSeconds(30));
+
+        await Assert.That(period).IsEqualTo(TimeSpan.FromMilliseconds(17));
+    }
+
+    [Test]
     public async Task A_zero_interval_passes_once_a_step_and_not_until_the_step_gives_up()
     {
         var clock = new Clock();
@@ -99,6 +117,24 @@ public class PeriodicPumpTests
         {
             _pumps.Poll();
             return run;
+        }
+    }
+
+    sealed class Timers : TimeProvider
+    {
+        readonly TaskCompletionSource<TimeSpan> _period = new();
+
+        public Task<TimeSpan> Period => _period.Task;
+
+        public override ITimer CreateTimer(
+            TimerCallback callback,
+            object? state,
+            TimeSpan dueTime,
+            TimeSpan period
+        )
+        {
+            _period.TrySetResult(period);
+            return base.CreateTimer(callback, state, dueTime, period);
         }
     }
 

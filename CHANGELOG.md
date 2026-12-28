@@ -19,6 +19,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `AwaitLabelFields`, in `Tralys.Tasks.Testing`: finds await labels that share a name, are malformed or are too many.
 - `OnAnyThread` for `await foreach` and `await using`.
 
+### Changed
+
+- `PeriodicPump` refuses an interval longer than a timer can wait, some 49 days, where a threaded host ended it at its
+  first wait.
+
+### Fixed
+
+- `PeriodicPump` on a threaded host no longer passes too often when its interval has a fraction of a millisecond: it waits
+  whole milliseconds, rounded up.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

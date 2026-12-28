@@ -7,7 +7,7 @@ namespace Tralys.Tasks;
 /// has come to it, and one pass for all the clock went past at once.</summary>
 public sealed class PeriodicPump
 {
-    private static readonly TimeSpan ShortestTimer = TimeSpan.FromMilliseconds(1);
+    private static readonly TimeSpan LongestTimer = TimeSpan.FromMilliseconds(uint.MaxValue - 1);
 
     private readonly TimeProvider _time;
     private readonly Action _pass;
@@ -24,7 +24,7 @@ public sealed class PeriodicPump
 
     /// <summary>Makes a pump that runs nothing until <see cref="Start"/>.</summary>
     /// <param name="name">Names the pump in a host's reports, and in the fault that ends it.</param>
-    /// <param name="interval">Zero for a pass at every poll that finds the clock moved on; a host that waits it out waits a millisecond at least.</param>
+    /// <param name="interval">Zero for a pass at every poll that finds the clock moved on; a host that waits it out waits whole milliseconds, rounded up, and one at least. No more than a timer can wait, which is some 49 days.</param>
     /// <param name="time">The clock the interval is measured on.</param>
     /// <param name="pass">Runs on the host's thread each time the interval comes round. What escapes it ends the
     /// pump, so a pass that must keep going catches its own.</param>
@@ -39,6 +39,7 @@ public sealed class PeriodicPump
     )
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(interval, TimeSpan.Zero);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(interval, LongestTimer);
 
         Name = name;
         Interval = interval;
@@ -100,7 +101,11 @@ public sealed class PeriodicPump
     [AsyncMethodBuilder(typeof(PoolingAsyncValueTaskMethodBuilder<>))]
     private async ValueTask<bool> WaitAsync()
     {
-        _timer ??= new PeriodicTimer(_period < ShortestTimer ? ShortestTimer : _period, _time);
+        // A timer drops the fraction of a millisecond, and would come too often.
+        _timer ??= new PeriodicTimer(
+            TimeSpan.FromMilliseconds(Math.Ceiling(_period.TotalMilliseconds)),
+            _time
+        );
         try
         {
             _ticked = await _timer.WaitForNextTickAsync(_stopping.Token).OnAnyThread();
