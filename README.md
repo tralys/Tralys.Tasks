@@ -43,10 +43,14 @@ Buy(player).Forget();
 - An await of a promise that began on no loop resumes on the thread that settles it, even when that is a loop's.
 - `Delay` runs on the loop's clock and is called on the loop's thread. Stopping the loop cancels it. A delay of zero or
   less, `Timeout.InfiniteTimeSpan` included, completes at once.
-- `loop.SwitchTo()` moves a method onto a loop. `.OnAnyThread()` on a task skips the way back.
+- `loop.SwitchTo()` moves a method onto a loop. `.OnAnyThread()` on a task skips the way back, as it does on what an
+  `await foreach` or an `await using` awaits.
 - `Forget` observes a task nobody awaits. Its exception goes to the sink given to `AsyncFaults.Install`; without one, to
   stderr, and a debug build of the application ends. Cancellations and abandoned awaits are only counted.
 - An `AwaitLabel` names an await for the loop's metrics. A process keeps 192; any more count as `Overflow`.
+- `Blocking.Run(task)` waits on a thread that is no loop's, and throws on one that is, where it would deadlock.
+- `LoopSlots` lets so many operations of a loop run at once. One that gives its slot back for a while takes a slot again
+  ahead of newcomers.
 
 ## Bring a loop
 
@@ -81,11 +85,53 @@ heartbeat.Stop(TimeSpan.FromSeconds(5)); // waits up to 5 seconds for a pass und
 | `PolledPumpHost` | The thread that calls `Poll`, one pass a call |
 | `SteppedPumpHost`, in `Testing` | The thread that calls `Step`, until no pump has work left |
 
+`ChannelWorkers<T>` hands blocking work to threads of its own through a bounded queue, which refuses what it has no room
+for:
+
+```csharp
+var saves = new ChannelWorkers<Save>(workerCount: 2, i => $"save-{i}", capacity: 256, Write);
+saves.Start(pumps);
+
+if (!saves.TryWrite(save))
+    Log("the disk is behind");
+
+saves.Drain(TimeSpan.FromSeconds(5), lost => Log($"{lost} was not written"));
+```
+
 What escapes a `PeriodicPump`'s pass ends the pump, and goes to the sink of `AsyncFaults` unless its `faulted` callback
 or its host hears it.
 
-`Testing` also has `FakeLoop`, which runs only when pumped and keeps its own clock, and `FaultSink`, which collects what
-reaches `AsyncFaults`.
+## Test
+
+`SteppedHost` steps a clock and every pump timed by it, so a test waits in simulated time and a hang fails at once:
+
+```csharp
+var host = new SteppedHost(frameLength: TimeSpan.FromMilliseconds(50));
+var heartbeat = new PeriodicPump("heartbeat", TimeSpan.FromSeconds(1), host.Clock, SendHeartbeat);
+heartbeat.Start(host.Pumps);
+
+host.Until(() => sent == 3); // 60 steps, and no real time
+```
+
+`Testing` also has `FakeLoop`, which runs only when pumped and keeps its own clock, `FaultSink`, which collects what
+reaches `AsyncFaults`, and `AwaitLabelFields`, which finds labels that share a name or are too many.
+
+## Hold a project to its loop
+
+```xml
+<PropertyGroup>
+  <TralysLoopThread>true</TralysLoopThread>
+</PropertyGroup>
+```
+
+| Rule | Reports |
+|---|---|
+| TTSK0001 | An `async ValueTask` method that neither uses `PoolingAsyncValueTaskMethodBuilder` nor is marked `[NotPooled]` |
+| TTSK0002 | A lambda like that |
+| RS0030 | A call that blocks a loop or leaves it, such as `Task.Wait`, `Task.Result` or `ConfigureAwait`, and what to call instead |
+
+RS0030 comes from `Microsoft.CodeAnalysis.BannedApiAnalyzers`, which the project has to reference itself. A call that
+your own `BannedSymbols.txt` bans too is reported as RS0031 until you take it out of yours.
 
 ## Allocation profile
 

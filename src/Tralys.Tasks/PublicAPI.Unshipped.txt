@@ -1,1 +1,27 @@
 #nullable enable
+static Tralys.Tasks.AnyThread.OnAnyThread(this System.IAsyncDisposable! source) -> System.Runtime.CompilerServices.ConfiguredAsyncDisposable
+static Tralys.Tasks.AnyThread.OnAnyThread<T>(this System.Collections.Generic.IAsyncEnumerable<T>! source) -> System.Runtime.CompilerServices.ConfiguredCancelableAsyncEnumerable<T>
+static Tralys.Tasks.Blocking.Join(System.Threading.Tasks.Task! task, System.TimeSpan timeout) -> bool
+static Tralys.Tasks.Blocking.JoinOwned(System.Threading.Tasks.Task! task, System.TimeSpan timeout) -> bool
+static Tralys.Tasks.Blocking.Run(System.Threading.Tasks.Task! task) -> void
+static Tralys.Tasks.Blocking.Run<T>(System.Threading.Tasks.Task<T>! task) -> T
+Tralys.Tasks.Blocking
+Tralys.Tasks.ChannelWorkers<T>
+Tralys.Tasks.ChannelWorkers<T>.Cancel(System.TimeSpan joinTimeout, System.Action<T>! release) -> int
+Tralys.Tasks.ChannelWorkers<T>.ChannelWorkers(int workerCount, System.Func<int, string!>! name, int capacity, System.Action<T>! handle, System.Action? drained = null) -> void
+Tralys.Tasks.ChannelWorkers<T>.Count.get -> int
+Tralys.Tasks.ChannelWorkers<T>.Drain(System.TimeSpan joinTimeout, System.Action<T>! release) -> int
+Tralys.Tasks.ChannelWorkers<T>.Start(Tralys.Tasks.IPumpHost! host) -> void
+Tralys.Tasks.ChannelWorkers<T>.TryWrite(T item) -> bool
+Tralys.Tasks.ChannelWorkers<T>.WorkerCount.get -> int
+Tralys.Tasks.LoopSlots
+Tralys.Tasks.LoopSlots.Hold() -> Tralys.Tasks.LoopSlots.Slot!
+Tralys.Tasks.LoopSlots.LoopSlots(int limit, Tralys.Tasks.AwaitLabel label) -> void
+Tralys.Tasks.LoopSlots.Outside() -> Tralys.Tasks.LoopSlots.Slot!
+Tralys.Tasks.LoopSlots.Slot
+Tralys.Tasks.LoopSlots.Slot.Dispose() -> void
+Tralys.Tasks.LoopSlots.Slot.GiveBack() -> void
+Tralys.Tasks.LoopSlots.Slot.TakeAgainAsync() -> System.Threading.Tasks.ValueTask
+Tralys.Tasks.LoopSlots.TryEnter() -> Tralys.Tasks.LoopSlots.Slot?
+Tralys.Tasks.NotPooledAttribute
+Tralys.Tasks.NotPooledAttribute.NotPooledAttribute() -> void

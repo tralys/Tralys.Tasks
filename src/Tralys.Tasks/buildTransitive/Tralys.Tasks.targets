@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup Condition="'$(TralysLoopThread)' == 'true'">
+    <Analyzer Include="$(MSBuildThisFileDirectory)Tralys.Tasks.Analyzers.dll" />
+    <AdditionalFiles
+      Include="$(MSBuildThisFileDirectory)BannedSymbols.LoopThread.txt"
+      Visible="false"
+    />
+  </ItemGroup>
+</Project>

@@ -1,1 +1,35 @@
 #nullable enable
+override Tralys.Tasks.Testing.SteppedClock.CreateTimer(System.Threading.TimerCallback! callback, object? state, System.TimeSpan dueTime, System.TimeSpan period) -> System.Threading.ITimer!
+override Tralys.Tasks.Testing.SteppedClock.GetTimestamp() -> long
+override Tralys.Tasks.Testing.SteppedClock.GetUtcNow() -> System.DateTimeOffset
+override Tralys.Tasks.Testing.SteppedClock.LocalTimeZone.get -> System.TimeZoneInfo!
+override Tralys.Tasks.Testing.SteppedClock.TimestampFrequency.get -> long
+static readonly Tralys.Tasks.Testing.SteppedClock.Epoch -> System.DateTimeOffset
+static Tralys.Tasks.Testing.AwaitLabelFields.Violations(System.Collections.Generic.IEnumerable<System.Reflection.Assembly!>! process, int budget) -> System.Collections.Generic.IReadOnlyList<string!>!
+Tralys.Tasks.Testing.AwaitLabelFields
+Tralys.Tasks.Testing.SteppedClock
+Tralys.Tasks.Testing.SteppedClock.Advance(System.TimeSpan by) -> void
+Tralys.Tasks.Testing.SteppedClock.AdvancePerRead.get -> System.TimeSpan
+Tralys.Tasks.Testing.SteppedClock.AdvancePerRead.init -> void
+Tralys.Tasks.Testing.SteppedClock.ArmedTimers.get -> int
+Tralys.Tasks.Testing.SteppedClock.Rewind(System.DateTimeOffset to) -> void
+Tralys.Tasks.Testing.SteppedClock.SetUtcNow(System.DateTimeOffset to) -> void
+Tralys.Tasks.Testing.SteppedClock.SteppedClock() -> void
+Tralys.Tasks.Testing.SteppedClock.SteppedClock(System.DateTimeOffset start) -> void
+Tralys.Tasks.Testing.SteppedHost
+Tralys.Tasks.Testing.SteppedHost.Clock.get -> Tralys.Tasks.Testing.SteppedClock!
+Tralys.Tasks.Testing.SteppedHost.EachFrame(System.Action<System.TimeSpan>! work) -> void
+Tralys.Tasks.Testing.SteppedHost.FrameLength.get -> System.TimeSpan
+Tralys.Tasks.Testing.SteppedHost.Frames.get -> long
+Tralys.Tasks.Testing.SteppedHost.Measure.get -> System.Func<System.Action!, long>?
+Tralys.Tasks.Testing.SteppedHost.Measure.init -> void
+Tralys.Tasks.Testing.SteppedHost.Measured.get -> long
+Tralys.Tasks.Testing.SteppedHost.Patience.get -> System.TimeSpan
+Tralys.Tasks.Testing.SteppedHost.Patience.init -> void
+Tralys.Tasks.Testing.SteppedHost.Pumps.get -> Tralys.Tasks.Testing.SteppedPumpHost!
+Tralys.Tasks.Testing.SteppedHost.Rewind(System.DateTimeOffset to) -> void
+Tralys.Tasks.Testing.SteppedHost.Settle<T>(T! work) -> T!
+Tralys.Tasks.Testing.SteppedHost.Step() -> void
+Tralys.Tasks.Testing.SteppedHost.SteppedHost(System.TimeSpan frameLength, Tralys.Tasks.Testing.SteppedClock? clock = null) -> void
+Tralys.Tasks.Testing.SteppedHost.Until(System.Func<bool>! condition, string? what = null, System.TimeSpan? within = null) -> void
+Tralys.Tasks.Testing.SteppedHost.Within(System.Func<bool>! condition, System.TimeSpan? within = null) -> bool

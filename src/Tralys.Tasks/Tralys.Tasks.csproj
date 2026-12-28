@@ -3,5 +3,31 @@
     <IsAotCompatible>true</IsAotCompatible>
     <IsTrimmable>true</IsTrimmable>
     <Description>Async for single-threaded loops: pooled ValueTask promises that resume on the loop that awaited them, delays on the loop's own clock, and background work a test can step.</Description>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackLoopRules</TargetsForTfmSpecificContentInPackage>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Include="../Tralys.Tasks.Analyzers/Tralys.Tasks.Analyzers.csproj"
+      ReferenceOutputAssembly="false"
+      PrivateAssets="all"
+    />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="buildTransitive/*" Pack="true" PackagePath="buildTransitive" />
+  </ItemGroup>
+
+  <!-- Not under analyzers/, whose files never reach a project that has this package through another. -->
+  <Target Name="PackLoopRules">
+    <MSBuild
+      Projects="../Tralys.Tasks.Analyzers/Tralys.Tasks.Analyzers.csproj"
+      Targets="GetTargetPath"
+    >
+      <Output TaskParameter="TargetOutputs" ItemName="_LoopRulesAssembly" />
+    </MSBuild>
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="@(_LoopRulesAssembly)" PackagePath="buildTransitive" />
+    </ItemGroup>
+  </Target>
 </Project>

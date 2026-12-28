@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Tralys.Tasks/Tralys.Tasks.csproj" />
+    <Project Path="src/Tralys.Tasks.Analyzers/Tralys.Tasks.Analyzers.csproj" />
     <Project Path="src/Tralys.Tasks.Testing/Tralys.Tasks.Testing.csproj" />
   </Folder>
   <Folder Name="/tests/">

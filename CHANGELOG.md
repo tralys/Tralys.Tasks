@@ -5,6 +5,20 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `Blocking`: waits for a task by blocking the thread, and refuses to on a loop, which it would deadlock.
+- `ChannelWorkers<T>`: a bounded queue drained by workers a pump host runs, for work that blocks.
+- `LoopSlots`: so many operations of a loop at once, with the others waiting their turn.
+- `TralysLoopThread`: a project that sets it is held to pooled `async ValueTask` methods (TTSK0001, TTSK0002), which
+  `[NotPooled]` excuses one from, and is given a list of banned calls that block a loop or leave it.
+- `SteppedClock` and `SteppedHost`, in `Tralys.Tasks.Testing`: a clock that moves only when told, and a host that steps it
+  together with every pump.
+- `AwaitLabelFields`, in `Tralys.Tasks.Testing`: finds await labels that share a name, are malformed or are too many.
+- `OnAnyThread` for `await foreach` and `await using`.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

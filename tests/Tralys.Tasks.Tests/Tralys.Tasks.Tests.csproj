@@ -1,10 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../../src/Tralys.Tasks/Tralys.Tasks.csproj" />
+    <ProjectReference Include="../../src/Tralys.Tasks.Analyzers/Tralys.Tasks.Analyzers.csproj" />
     <ProjectReference Include="../../src/Tralys.Tasks.Testing/Tralys.Tasks.Testing.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Compile Include="../../samples/*.cs" LinkBase="Samples" />
+    <None
+      Include="../../src/Tralys.Tasks/buildTransitive/BannedSymbols.LoopThread.txt"
+      CopyToOutputDirectory="PreserveNewest"
+      Visible="false"
+    />
   </ItemGroup>
 </Project>
