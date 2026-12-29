@@ -1,4 +1,5 @@
 #nullable enable
+Tralys.Tasks.Testing.AwaitLabelFields
 Tralys.Tasks.Testing.FakeLoop
 Tralys.Tasks.Testing.FakeLoop.Advance(System.TimeSpan elapsed) -> int
 Tralys.Tasks.Testing.FakeLoop.ArmedTimers.get -> int
@@ -27,6 +28,32 @@ Tralys.Tasks.Testing.LoopContractException
 Tralys.Tasks.Testing.LoopContractException.LoopContractException(string! message) -> void
 Tralys.Tasks.Testing.LoopHarness
 Tralys.Tasks.Testing.LoopHarness.LoopHarness() -> void
+Tralys.Tasks.Testing.SteppedClock
+Tralys.Tasks.Testing.SteppedClock.Advance(System.TimeSpan by) -> void
+Tralys.Tasks.Testing.SteppedClock.AdvancePerRead.get -> System.TimeSpan
+Tralys.Tasks.Testing.SteppedClock.AdvancePerRead.init -> void
+Tralys.Tasks.Testing.SteppedClock.ArmedTimers.get -> int
+Tralys.Tasks.Testing.SteppedClock.Rewind(System.DateTimeOffset to) -> void
+Tralys.Tasks.Testing.SteppedClock.SetUtcNow(System.DateTimeOffset to) -> void
+Tralys.Tasks.Testing.SteppedClock.SteppedClock() -> void
+Tralys.Tasks.Testing.SteppedClock.SteppedClock(System.DateTimeOffset start) -> void
+Tralys.Tasks.Testing.SteppedHost
+Tralys.Tasks.Testing.SteppedHost.Clock.get -> Tralys.Tasks.Testing.SteppedClock!
+Tralys.Tasks.Testing.SteppedHost.EachFrame(System.Action<System.TimeSpan>! work) -> void
+Tralys.Tasks.Testing.SteppedHost.FrameLength.get -> System.TimeSpan
+Tralys.Tasks.Testing.SteppedHost.Frames.get -> long
+Tralys.Tasks.Testing.SteppedHost.Measure.get -> System.Func<System.Action!, long>?
+Tralys.Tasks.Testing.SteppedHost.Measure.init -> void
+Tralys.Tasks.Testing.SteppedHost.Measured.get -> long
+Tralys.Tasks.Testing.SteppedHost.Patience.get -> System.TimeSpan
+Tralys.Tasks.Testing.SteppedHost.Patience.init -> void
+Tralys.Tasks.Testing.SteppedHost.Pumps.get -> Tralys.Tasks.Testing.SteppedPumpHost!
+Tralys.Tasks.Testing.SteppedHost.Rewind(System.DateTimeOffset to) -> void
+Tralys.Tasks.Testing.SteppedHost.Settle<T>(T! work) -> T!
+Tralys.Tasks.Testing.SteppedHost.Step() -> void
+Tralys.Tasks.Testing.SteppedHost.SteppedHost(System.TimeSpan frameLength, Tralys.Tasks.Testing.SteppedClock? clock = null) -> void
+Tralys.Tasks.Testing.SteppedHost.Until(System.Func<bool>! condition, string? what = null, System.TimeSpan? within = null) -> void
+Tralys.Tasks.Testing.SteppedHost.Within(System.Func<bool>! condition, System.TimeSpan? within = null) -> bool
 Tralys.Tasks.Testing.SteppedPumpHost
 Tralys.Tasks.Testing.SteppedPumpHost.Add(Tralys.Tasks.IPump! pump) -> Tralys.Tasks.IPumpRun!
 Tralys.Tasks.Testing.SteppedPumpHost.HearsFaults.get -> bool
@@ -41,8 +68,15 @@ abstract Tralys.Tasks.Testing.LoopHarness.Stop() -> void
 abstract Tralys.Tasks.Testing.LoopHarness.TrySetDrainBudget(System.TimeSpan budget) -> bool
 const Tralys.Tasks.Testing.FaultSink.IsolationKey = "tralys.tasks.faults" -> string!
 const Tralys.Tasks.Testing.SteppedPumpHost.PassLimit = 256 -> int
+override Tralys.Tasks.Testing.SteppedClock.CreateTimer(System.Threading.TimerCallback! callback, object? state, System.TimeSpan dueTime, System.TimeSpan period) -> System.Threading.ITimer!
+override Tralys.Tasks.Testing.SteppedClock.GetTimestamp() -> long
+override Tralys.Tasks.Testing.SteppedClock.GetUtcNow() -> System.DateTimeOffset
+override Tralys.Tasks.Testing.SteppedClock.LocalTimeZone.get -> System.TimeZoneInfo!
+override Tralys.Tasks.Testing.SteppedClock.TimestampFrequency.get -> long
+static Tralys.Tasks.Testing.AwaitLabelFields.Violations(System.Collections.Generic.IEnumerable<System.Reflection.Assembly!>! process, int budget) -> System.Collections.Generic.IReadOnlyList<string!>!
 static Tralys.Tasks.Testing.FaultSink.Collecting() -> Tralys.Tasks.Testing.FaultSink!
 static Tralys.Tasks.Testing.LoopContract.Verify(System.Func<Tralys.Tasks.Testing.LoopHarness!>! newHarness) -> void
 static Tralys.Tasks.Testing.LoopContract.VerifyForwarding(System.Func<Tralys.Tasks.Testing.LoopHarness!>! newHarness) -> void
+static readonly Tralys.Tasks.Testing.SteppedClock.Epoch -> System.DateTimeOffset
 virtual Tralys.Tasks.Testing.LoopHarness.Dispose() -> void
 virtual Tralys.Tasks.Testing.LoopHarness.PumpsItself.get -> bool
